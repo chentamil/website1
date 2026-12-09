@@ -1,13 +1,14 @@
 
   <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>
-    
+        
         {{ service.title }} | Best Cardiologist in Kanchipuram | Best Dermatologist in kanchipuram | Jothi Heart & Skin Clinic
-    
+        
     </title>
     <meta name="description" content="{{ service.description }}">
     <meta property="og:title" content="Best Heart & Skin Clinic in Kanchipuram">
@@ -20,15 +21,13 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Google Fonts -->
     <!-- <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet"> -->
-    
+
     <!-- Google Fonts: establish connections early -->
     <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-    <link
-    href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap"
-    rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
     <!-- Bootstrap Icons -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
@@ -41,234 +40,137 @@
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-KEML8RP71Z"></script>
     <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
 
-    gtag('config', 'G-KEML8RP71Z');
-    </script>   
-
-</head>
-
-<!-- SEO SCHEMA -->
-
-    <script type="application/ld+json">
-    {
-    "@context": "https://schema.org",
-    "@type": "MedicalClinic",
-
-    "name": "Jothi Heart & Skin Clinic",
-    "url": "https://jothiheartandskin.com/",
-    "priceRange": "₹300 - ₹5000",
-
-    "image": "https://www.jothiheartandskin.com/images/jothiheartandskin-1.jpeg",
-
-    "description": "Jothi Heart & Skin Clinic is a modern dual-specialty clinic in Kanchipuram offering expert cardiology and advanced dermatology & aesthetic treatments including ECG, Echo, PRP, Laser, HydraFacial, and more.",
-
-    "address": {
-        "@type": "PostalAddress",
-        "streetAddress": "No. 13, Sangupani Vinayagar Kovil Street",
-        "addressLocality": "Kanchipuram",
-        "addressRegion": "Tamil Nadu",
-        "postalCode": "631502",
-        "addressCountry": "IN"
-    },
-
-    "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 12.8378595,
-        "longitude": 79.7062666
-    },
-
-    "hasMap": "https://www.google.com/maps/place/Jothi+Heart+%26+Skin+Clinic/@12.8378595,79.7062666,17z",
-
-    "telephone": "+91-9080442303",
-
-    "email": "ssdermcardio@gmail.com",
-
-    "openingHoursSpecification": [
-        {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
-        "opens": "17:30",
-        "closes": "21:30"
-        },
-        {
-        "@type": "OpeningHoursSpecification",
-        "dayOfWeek": "Sunday",
-        "opens": "09:00",
-        "closes": "12:00"
-        }
-    ],
-
-    "aggregateRating": {
-        "@type": "AggregateRating",
-        "ratingValue": "4.9",
-        "reviewCount": "250"
-    },
-
-    "review": [
-        {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Patient" },
-        "datePublished": "2026-01-10",
-        "reviewBody": "Very professional doctor,Dr.Suresh is best cardiologist in kanchipuram. Clear diagnosis and excellent care."
-        },
-        {
-        "@type": "Review",
-        "author": { "@type": "Person", "name": "Patient" },
-        "datePublished": "2026-01-08",
-        "reviewBody": "Skin treatment results were amazing. Highly recommended clinic.Dr.Suresh is best Dermatologist in kanchipuram."
-        }
-    ],
-
-    "department": [
-        {
-        "@type": "MedicalSpecialty",
-        "name": "Cardiology",
-        "availableService": [
-            { "@type": "MedicalProcedure", "name": "Consultation" },
-            { "@type": "MedicalTest", "name": "ECG" },
-            { "@type": "MedicalTest", "name": "Echocardiogram" },
-            { "@type": "MedicalTest", "name": "TMT Treadmill  Stress Test" },
-            { "@type": "MedicalTest", "name": "Holter Monitoring" },
-            { "@type": "MedicalTest", "name": "ABPM - Blood Pressure Monitoring" },
-            { "@type": "MedicalTest", "name": "CGM - Continuous Glucose Monitoring" },
-            { "@type": "MedicalProcedure", "name": "Angiography" },
-            { "@type": "MedicalProcedure", "name": "Angioplasty" }
-        ]
-        },
-        {
-        "@type": "MedicalSpecialty",
-        "name": "Dermatology",
-        "availableService": [
-            { "@type": "MedicalProcedure", "name": "Laser Hair Removal" },
-            { "@type": "MedicalProcedure", "name": "Pico Laser & Carbon Peel" },
-            { "@type": "MedicalProcedure", "name": "HydraFacial" },
-            { "@type": "MedicalProcedure", "name": "Chemical Peel" },
-            { "@type": "MedicalProcedure", "name": "Microneedling" },
-            { "@type": "MedicalProcedure", "name": "Tattoo & Mole Removal" },
-            { "@type": "MedicalProcedure", "name": "Acne Treatment" }
-        ]
-        },
-        {
-        "@type": "MedicalSpecialty",
-        "name": "Hair Restoration",
-        "availableService": [
-            { "@type": "MedicalProcedure", "name": "PRP (Platelet-Rich Plasma)" },
-            { "@type": "MedicalProcedure", "name": "GFC (Growth Factor Concentrate)" }
-        ]
-        }
-    ],
-
-    "physician": [
-        {
-        "@type": "Person",
-        "name": "Dr. D. Suresh",
-        "jobTitle": "Interventional Cardiologist"
-        },
-        {
-        "@type": "Person",
-        "name": "Dr. R. Sivayogana",
-        "jobTitle": "Dermatologist & Cosmetologist"
-        }
-    ],
-
-    "sameAs": [
-        "https://www.facebook.com/jothiheartandskinclinic",
-        "https://www.instagram.com/jothiheartandskinclinic",
-        "https://www.youtube.com/@jothiheartandskinclinic"
-    ]
-    }
+        gtag('config', 'G-KEML8RP71Z');
     </script>
 
- 
+
+    <!-- Schema.org structured data from head -->
+
+    
+        
+
+
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "MedicalWebPage",
+    "@id": "https://www.jothiheartandskin.com/pages/seo/services/cardiologist-kanchipuram/#webpage",
+    "url": "https://www.jothiheartandskin.com/pages/seo/services/cardiologist-kanchipuram/",
+    "name": "{{ service.title }}",
+    "description": "{{ service.description }}",
+    "publisher": {
+        "@id": "https://www.jothiheartandskin.com/#clinic"
+    }
+}
+</script>
+
+
+    
+</head>
 
 
 <body>
 
-   <nav class="navbar navbar-expand-lg navbar-dark fixed-top p-0">
-        <div class="container">
-            <a href="https://www.jothiheartandskin.com/" class="navbar-brand fw-bold"><img data-visualcompletion="media-vc-image"
-                    style="width: 48px;height: 48px; object-fit: contain;border-radius: 4px;"
-                    src="https://www.jothiheartandskin.com/images/jothiclinic-logo.jpg" alt="https://www.jothiheartandskin.com/ logo">
-                        <span class="brand-text ms-2 d-none d-sm-inline">
-                            Jothi Heart & Skin Clinic
-                        </span>
-                        <span class="brand-text ms-2 d-inline d-sm-none">
-                            Jothi Clinic
-                        </span>             
-            </a>
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top p-0">
+    <div class="container">
+        <a href="https://www.jothiheartandskin.com/" class="navbar-brand fw-bold"><img data-visualcompletion="media-vc-image"
+                style="width: 48px;height: 48px; object-fit: contain;border-radius: 4px;"
+                src="https://www.jothiheartandskin.com/images/jothiclinic-logo.jpg" alt="https://www.jothiheartandskin.com/ logo">
+            <span class="brand-text ms-2 d-none d-sm-inline">
+                Jothi Heart & Skin Clinic
+            </span>
+            <span class="brand-text ms-2 d-inline d-sm-none">
+                Jothi Clinic
+            </span>
+        </a>
 
 
- <!-- above is navbar,below is offcanvas for mobiles -->
+        <!-- above is navbar,below is offcanvas for mobiles -->
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+        <button class="navbar-toggler" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-            <div class="offcanvas offcanvas-end  w-75" tabindex="-1" id="menu"> 
-              <div class="offcanvas-header">
+        <div class="offcanvas offcanvas-end  w-75" tabindex="-1" id="menu">
+            <div class="offcanvas-header">
                 <h5 class="offcanvas-title text-warning">Menu</h5>
                 <button type="button" class="btn-close bg-warning opacity-100" data-bs-dismiss="offcanvas"></button>
-              </div>
-
-              <div class="offcanvas-body">
-                <ul class="navbar-nav ms-auto">
-                  <li class="nav-item"><a class="nav-link" href="/#about">About</a></li>
-                  <li class="nav-item"><a class="nav-link" href="/#services">Services</a></li>
-                  <li class="nav-item"><a class="nav-link" href="/#treatments">Treatments</a></li>
-                  <li class="nav-item"><a class="nav-link" href="/#doctors">Doctors</a></li>
-                  <!-- <li class="nav-item"><a class="nav-link" href="/#pricing">Rate Card</a></li> -->
-                  <li class="nav-item"><a class="nav-link" href="/#contact">Location</a></li>
-                </ul>
-                <a href="pages/appointment" class="fs-6 btn btn-sm btn-custom text-center text-white">Book Appointment</a>
-              </div>
             </div>
+
+
+            <div class="offcanvas-body">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="https://www.jothiheartandskin.com/#about">About</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.jothiheartandskin.com/#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.jothiheartandskin.com/#treatments">Treatments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="https://www.jothiheartandskin.com/#doctors">Doctors</a></li>
+                    <!-- <li class="nav-item"><a class="nav-link" href="https://www.jothiheartandskin.com/#pricing">Rate Card</a></li> -->
+                    <li class="nav-item"><a class="nav-link" href="https://www.jothiheartandskin.com/#contact">Location</a></li>
+                </ul>
+
+                <a href="https://www.jothiheartandskin.com/pages/appointment/"
+                    class="fs-6 btn btn-sm btn-custom text-center text-white">
+                    Book Appointment
+                </a>
+            </div>
+
         </div>
-    </nav>
+    </div>
+</nav>
 
 <style>
-  .btn-custom {
-    position: relative; /* Needed for pseudo-element positioning */
-    border-radius: 50px;
-    padding: 10px 25px;
-    background: #062269;
-    color: #fff;
-    transition: all 0.3s ease;
-    cursor: pointer;
-    overflow: hidden; /* To contain the pseudo-element */
-  }
-
-  /* Hover effect with diagonal flash */
-  .btn-custom:hover::after {
-    content: "";
-    position: absolute;
-    top: 0;
-    left: -100%; /* Start off-screen on the left */
-    width: 200%; /* Make it wide enough to cover the button diagonally */
-    height: 100%;
-    background: linear-gradient(135deg, transparent, rgba(255,255,255,0.6), transparent);
-    transform: skewX(-20deg); /* Skew to create diagonal effect */
-    animation: flashDiagonal 0.6s forwards;
-    pointer-events: none; /* So it doesn't block interactions */
-  }
-
-  /* Keyframes for the diagonal flash animation */
-  @keyframes flashDiagonal {
-    from {
-      left: -100%;
+    .btn-custom {
+        position: relative;
+        /* Needed for pseudo-element positioning */
+        border-radius: 50px;
+        padding: 10px 25px;
+        background: #062269;
+        color: #fff;
+        transition: all 0.3s ease;
+        cursor: pointer;
+        overflow: hidden;
+        /* To contain the pseudo-element */
     }
-    to {
-      left: 100%;
-    }
-  }
 
-  /* Optional: keep background on hover as you had before */
-  .btn-custom:hover {
-    background: #1da3a6;   /* comment this rule if u want transparent bg */
-    border: 1px solid #fff;
-  }
+    /* Hover effect with diagonal flash */
+    .btn-custom:hover::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: -100%;
+        /* Start off-screen on the left */
+        width: 200%;
+        /* Make it wide enough to cover the button diagonally */
+        height: 100%;
+        background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+        transform: skewX(-20deg);
+        /* Skew to create diagonal effect */
+        animation: flashDiagonal 0.6s forwards;
+        pointer-events: none;
+        /* So it doesn't block interactions */
+    }
+
+    /* Keyframes for the diagonal flash animation */
+    @keyframes flashDiagonal {
+        from {
+            left: -100%;
+        }
+
+        to {
+            left: 100%;
+        }
+    }
+
+    /* Optional: keep background on hover as you had before */
+    .btn-custom:hover {
+        background: #1da3a6;
+        /* comment this rule if u want transparent bg */
+        border: 1px solid #fff;
+    }
 </style>
 
   <main>
@@ -439,12 +341,12 @@ Expert heart care, <a href="/pages/ecg/">ECG</a>, <a href="/pages/echocardiogram
             <div class="col-md-3 mb-3">
                 <h5 class="text-warning">Quick Links</h5>
                 <ul>
-                    <li><a href="#about" class="text-white text-decoration-none">About</a></li>
-                    <li><a href="#services" class="text-white text-decoration-none">Services</a></li>
-                    <li><a href="#treatments" class="text-white text-decoration-none">Treatments</a></li>
-                    <li><a href="#doctors" class="text-white text-decoration-none">Doctors</a></li>
-                    <li><a href="#pricing" class="text-white text-decoration-none">Rate Card</a></li>
-                    <li><a href="#contact" class="text-white text-decoration-none">Location</a></li>
+                    <li><a href="https://www.jothiheartandskin.com/#about" class="text-white text-decoration-none">About</a></li>
+                    <li><a href="https://www.jothiheartandskin.com/#services" class="text-white text-decoration-none">Services</a></li>
+                    <li><a href="https://www.jothiheartandskin.com/#treatments" class="text-white text-decoration-none">Treatments</a></li>
+                    <li><a href="https://www.jothiheartandskin.com/#doctors" class="text-white text-decoration-none">Doctors</a></li>
+                    <li><a href="https://www.jothiheartandskin.com/#pricing" class="text-white text-decoration-none">Rate Card</a></li>
+                    <li><a href="https://www.jothiheartandskin.com/#contact" class="text-white text-decoration-none">Location</a></li>
                 </ul>
             </div>
             <div class="col-md-3 mb-3">
