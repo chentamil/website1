@@ -1031,6 +1031,151 @@
       color: var(--clinic-muted1);
       font-size: .72rem;
     }
+
+    /* Greeting bubble — high-attention version, appears ABOVE the launcher */
+    .clinic-bot-greeting {
+      position: fixed;
+      z-index: 1051;
+      right: 24px;
+      bottom: 100px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: min(320px, calc(100vw - 48px));
+      padding: 14px 16px;
+      background: linear-gradient(135deg, #ffffff 0%, #fff4f4 100%);
+      color: var(--clinic-text1);
+      border: 2px solid var(--clinic-blue1);
+      border-radius: 16px;
+      box-shadow:
+        0 0 0 4px rgba(220, 53, 69, .12),
+        0 12px 34px rgba(220, 53, 69, .28);
+      font-size: .85rem;
+      font-weight: 600;
+      line-height: 1.4;
+      text-align: left;
+      animation: greeting-attract 3s ease-in-out infinite, bot-in .4s ease;
+      transition: opacity .25s ease, transform .25s ease;
+    }
+
+    /* Pulsing red halo behind the bubble */
+    .clinic-bot-greeting::before {
+      content: "";
+      position: absolute;
+      inset: -6px;
+      border-radius: 20px;
+      border: 2px solid rgba(220, 53, 69, .45);
+      pointer-events: none;
+      animation: greeting-halo 2s infinite;
+    }
+
+    /* Downward arrow pointing at the robot */
+    .clinic-bot-greeting::after {
+      content: "";
+      position: absolute;
+      right: 22px;
+      bottom: -8px;
+      width: 14px;
+      height: 14px;
+      background: #fff4f4;
+      border-right: 2px solid var(--clinic-blue1);
+      border-bottom: 2px solid var(--clinic-blue1);
+      transform: rotate(45deg);
+    }
+
+    .clinic-bot-greeting span {
+      animation: greeting-wiggle 3s ease-in-out infinite;
+    }
+
+    /* Responsive × button — min 44×44px touch target, scales up on larger screens */
+    .clinic-bot-greeting-close {
+      width: 2.75rem;          /* 44px — WCAG touch target */
+      height: 2.75rem;
+      padding: 0;
+      color: var(--clinic-blue1) !important;
+      background: rgba(220, 53, 69, .1) !important;
+      border: 0 !important;
+      font-size: 1.1rem;
+      line-height: 1;
+      transition: background .2s ease, transform .2s ease;
+    }
+
+    .clinic-bot-greeting-close:hover,
+    .clinic-bot-greeting-close:focus-visible {
+      background: rgba(220, 53, 69, .22) !important;
+      transform: scale(1.06);
+    }
+
+    .clinic-bot-greeting-close:active {
+      transform: scale(.95);
+    }
+
+    @media (min-width: 576px) {
+      .clinic-bot-greeting-close {
+        width: 2.25rem;        /* 36px on desktop — bubble stays compact */
+        height: 2.25rem;
+        font-size: 1rem;
+      }
+    }
+
+    .clinic-bot-greeting.is-hidden {
+      display: none;
+    }
+
+    /* Attention animations */
+    @keyframes greeting-attract {
+      0%, 70%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      78% {
+        transform: translateY(-4px) scale(1.03);
+      }
+      86% {
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes greeting-halo {
+      0% {
+        opacity: .8;
+        transform: scale(.97);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.08);
+      }
+    }
+
+    @keyframes greeting-wiggle {
+      0%, 80%, 100% {
+        transform: rotate(0deg);
+      }
+      84% {
+        transform: rotate(-4deg);
+      }
+      88% {
+        transform: rotate(4deg);
+      }
+      92% {
+        transform: rotate(-2deg);
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      .clinic-bot-greeting {
+        right: 16px;
+        bottom: 90px;
+        max-width: calc(100vw - 40px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .clinic-bot-greeting,
+      .clinic-bot-greeting::before,
+      .clinic-bot-greeting span {
+        animation: none !important;
+      }
+    }
   </style>
   </head>
 
@@ -1039,6 +1184,18 @@
     <span class="clinic-bot-pulse" aria-hidden="true"></span>
     <i class="bi bi-robot" aria-hidden="true"></i>
   </button>
+
+  <div class="clinic-bot-greeting is-hidden" id="clinicBotGreeting" role="status">
+    <span>Hi! 👋 Need help with our treatments?</span>
+    <button
+      type="button"
+      id="clinicBotGreetingClose"
+      class="btn btn-sm btn-light rounded-circle d-flex align-items-center justify-content-center flex-shrink-0 clinic-bot-greeting-close"
+      aria-label="Dismiss greeting"
+    >
+      <i class="bi bi-x-lg" aria-hidden="true"></i>
+    </button>
+  </div>
 
   <section class="clinic-bot-panel py-0" id="clinicBotPanel" role="dialog"
     aria-label="Jothi Heart and Skin Clinic virtual assistant" aria-modal="false">
@@ -1077,6 +1234,8 @@
       const panel = document.getElementById("clinicBotPanel");
       const closeButton = document.getElementById("clinicBotClose");
       const chat = document.getElementById("clinicBotChat");
+      const greeting = document.getElementById("clinicBotGreeting");
+      const greetingClose = document.getElementById("clinicBotGreetingClose");
 
       const appointmentUrl = "https://www.jothiheartandskin.com/pages/appointment/";
       const phoneNumber = "+919080442303";
@@ -1174,6 +1333,8 @@
 
       let started = false;
       let replyTimer;
+      let greetingDismissed = false;
+      let greetingTimer;
 
       function scrollToBottom() {
         requestAnimationFrame(() => {
@@ -1275,7 +1436,7 @@
         if (action.startsWith("link:")) {
           const slug = action.slice(5);
           const url = page(slug);
-          addBotHTML(`Here’s the clinic information page: <a href="${url}" target="_blank" rel="noopener noreferrer">View ${label}</a>.`);
+          addBotHTML(`Please visit : <a href="${url}" target="_blank" rel="noopener noreferrer"><i class="bi bi-box-arrow-up-right me-1"></i>${label}</a>.`);
           showOptions([
             ["<i class='bi bi-calendar2-check'></i>Book an appointment", "appointment"],
             ["<i class='bi bi-arrow-left'></i>Back to services", slug.includes("hair") ? "hair" : slug.includes("laser") || slug.includes("hydra") || slug.includes("peel") || slug.includes("microneedling") || slug.includes("removal") ? "skin" : "cardiology"],
@@ -1317,6 +1478,9 @@
       }
 
       function openBot() {
+        window.clearTimeout(greetingTimer);
+        greeting.classList.add("is-hidden");
+
         panel.classList.add("is-open");
         launcher.setAttribute("aria-expanded", "true");
 
@@ -1355,6 +1519,34 @@
           panel.classList.remove("is-open");
           launcher.setAttribute("aria-expanded", "false");
         }
+      });
+
+      // Show greeting above the launcher after a short delay
+      greetingTimer = window.setTimeout(() => {
+        if (!greetingDismissed && !panel.classList.contains("is-open")) {
+          greeting.classList.remove("is-hidden");
+        }
+      }, 5000);
+
+      // Single handler for the greeting bubble.
+      // stopPropagation() is critical: it prevents the document-level
+      // outside-click handler from immediately closing the panel we open.
+      greeting.addEventListener("click", event => {
+        event.stopPropagation();
+
+        // × clicked — dismiss the bubble only, do NOT open the bot
+        if (event.target.closest("#clinicBotGreetingClose")) {
+          greetingDismissed = true;
+          greeting.classList.add("is-hidden");
+          window.clearTimeout(greetingTimer);
+          return;
+        }
+
+        // Bubble body (or its text) clicked — open the bot
+        greetingDismissed = true;
+        greeting.classList.add("is-hidden");
+        window.clearTimeout(greetingTimer);
+        openBot();
       });
     })();
   </script>
