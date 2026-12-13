@@ -569,7 +569,7 @@ p {
 /* Consistent buttons */
 
 .btn-custom,
-.btn-primary,
+.btn-primary:not(.btn-sm), /* This ensures btn-sm is excluded */
 .appointment-submit {
   border: 1px solid transparent;
   border-radius: 10px;
@@ -583,6 +583,7 @@ p {
     transform 0.2s ease,
     box-shadow 0.2s ease;
 }
+
 
 .btn-custom:hover,
 .btn-primary:hover,
